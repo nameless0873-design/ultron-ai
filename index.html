@@ -433,7 +433,40 @@ function testVoice(){
 }
 
 function getReply(q){
- const s=q.toLowerCase().trim();
+ let s=q.toLowerCase().trim();
+
+// Fix common question variations
+s=s.replace(/[?!,;:]/g," ");
+s=s.replace(/\s+/g," ");
+
+s=s.replace(/\b(whats|what's)\b/g,"what is");
+s=s.replace(/\b(define|explain|describe|tell me about|please explain)\b/g,"what is");
+s=s.replace(/\b(meaning of)\b/g,"what is");
+s=s.replace(/\b(who created you|who built you)\b/g,"who made you");
+s=s.replace(/\b(your identity|what are you)\b/g,"who are you");
+
+// Common alternative words
+s=s.replace(/\bartificial intelligence\b/g,"ai");
+s=s.replace(/\bred planet\b/g,"mars");
+s=s.replace(/\bsolar planets\b/g,"solar system");
+
+// Common spelling corrections
+const corrections={
+ "artifical":"artificial",
+ "inteligence":"intelligence",
+ "gravty":"gravity",
+ "soler":"solar",
+ "planit":"planet",
+ "comuter":"computer",
+ "scince":"science",
+ "tecnology":"technology",
+ "cybersecurty":"cybersecurity",
+ "calclator":"calculator"
+};
+
+for(const wrong in corrections){
+ s=s.replace(new RegExp("\\b"+wrong+"\\b","g"),corrections[wrong]);
+}
 
  if(/^(hi|hello|hey|hii)\b/.test(s))
   return "Hello! ULTRON 14.4 is online. What can I do for you?";
