@@ -453,6 +453,131 @@ function getReply(q){
  if(s.includes("help"))
   return "I can answer basic questions, save memories, calculate sums, open Google Search and show device information.";
 
+   // SCIENCE KNOWLEDGE
+
+  if(s.includes("what is the sun"))
+   return "The Sun is a star at the centre of our Solar System. It provides heat and light to Earth.";
+
+  if(s.includes("what is the moon"))
+   return "The Moon is Earth's natural satellite. It revolves around our planet.";
+
+  if(s.includes("what is earth"))
+   return "Earth is the third planet from the Sun and the only known planet that supports life.";
+
+  if(s.includes("how many planets"))
+   return "There are eight planets in our Solar System.";
+
+  if(s.includes("largest planet"))
+   return "Jupiter is the largest planet in our Solar System.";
+
+  if(s.includes("smallest planet"))
+   return "Mercury is the smallest planet in our Solar System.";
+
+  if(s.includes("what is oxygen"))
+   return "Oxygen is a chemical element essential for human respiration.";
+
+  if(s.includes("what is water"))
+   return "Water is a chemical compound made of two hydrogen atoms and one oxygen atom.";
+
+  if(s.includes("what is photosynthesis"))
+   return "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food.";
+
+  if(s.includes("what is an atom"))
+   return "An atom is the basic unit of an element. It contains protons, neutrons and electrons.";
+
+  if(s.includes("what is electricity"))
+   return "Electricity is a form of energy associated with electric charges.";
+
+  if(s.includes("what is magnet"))
+   return "A magnet is an object that produces a magnetic field and attracts certain metals.";
+
+  if(s.includes("what is temperature"))
+   return "Temperature measures how hot or cold something is.";
+
+  if(s.includes("what is energy"))
+   return "Energy is the ability to do work or cause change.";
+
+  if(s.includes("what is sound"))
+   return "Sound is a form of energy produced by vibrations and travels through a medium.";
+
+  // COMPUTER KNOWLEDGE
+
+  if(s.includes("what is computer"))
+   return "A computer is an electronic device that processes data and performs tasks.";
+
+  if(s.includes("what is cpu"))
+   return "CPU stands for Central Processing Unit. It executes instructions and processes data.";
+
+  if(s.includes("what is ram"))
+   return "RAM stands for Random Access Memory. It temporarily stores data used by running programs.";
+
+  if(s.includes("what is rom"))
+   return "ROM stands for Read Only Memory. It stores information that is retained without power.";
+
+  if(s.includes("what is software"))
+   return "Software is a collection of programs and instructions that tell a computer what to do.";
+
+  if(s.includes("what is hardware"))
+   return "Hardware refers to the physical components of a computer, such as its keyboard, screen and processor.";
+
+  if(s.includes("what is internet"))
+   return "The Internet is a worldwide network that connects computers and devices.";
+
+  if(s.includes("what is website"))
+   return "A website is a collection of related web pages available through the Internet.";
+
+  if(s.includes("what is html"))
+   return "HTML stands for HyperText Markup Language. It is used to structure web pages.";
+
+  if(s.includes("what is javascript"))
+   return "JavaScript is a programming language used to make websites interactive.";
+
+  if(s.includes("what is artificial intelligence"))
+   return "Artificial Intelligence is technology that allows computers to perform tasks that normally require human intelligence.";
+
+  // INDIA KNOWLEDGE
+
+  if(s.includes("capital of india"))
+   return "New Delhi is the capital of India.";
+
+  if(s.includes("national animal of india"))
+   return "The Bengal tiger is the national animal of India.";
+
+  if(s.includes("national bird of india"))
+   return "The Indian peacock is the national bird of India.";
+
+  if(s.includes("national flower of india"))
+   return "The lotus is the national flower of India.";
+
+  if(s.includes("national anthem of india"))
+   return "The national anthem of India is Jana Gana Mana.";
+
+  if(s.includes("who is mahatma gandhi"))
+   return "Mahatma Gandhi was a major leader of India's independence movement, known for his philosophy of non-violence.";
+
+  if(s.includes("when did india become independent"))
+   return "India became independent on 15 August 1947.";
+
+  // SPACE KNOWLEDGE
+
+  if(s.includes("what is nasa"))
+   return "NASA is the United States government agency responsible for space exploration and aeronautics research.";
+
+  if(s.includes("what is a black hole"))
+   return "A black hole is a region of space with gravity so strong that nothing, not even light, can escape from it.";
+
+  if(s.includes("what is a galaxy"))
+   return "A galaxy is a huge collection of stars, gas, dust and dark matter held together by gravity.";
+
+  if(s.includes("what is an astronaut"))
+   return "An astronaut is a person trained to travel and work in space.";
+
+  if(s.includes("what is a satellite"))
+   return "A satellite is an object that orbits a planet or another larger object.";
+
+  if(s.includes("what is the milky way"))
+   return "The Milky Way is the galaxy that contains our Solar System.";
+
  if(s.startsWith("remember ")||s.startsWith("save ")){
   const fact=q.replace(/^(remember|save)\s+/i,"");
   memories.push(fact);
