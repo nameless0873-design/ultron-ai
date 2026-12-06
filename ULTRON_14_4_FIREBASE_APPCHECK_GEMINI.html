@@ -976,7 +976,7 @@ initializeUltron();
 
   // Paste the PUBLIC reCAPTCHA Enterprise SITE KEY used to register
   // this same ULTRON Web App in Firebase App Check. Do not use a secret key.
-  const RECAPTCHA_ENTERPRISE_SITE_KEY = "PASTE_RECAPTCHA_ENTERPRISE_SITE_KEY_HERE";
+  const RECAPTCHA_ENTERPRISE_SITE_KEY = "6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K";
 
   const status = document.getElementById("statusMessage");
   const setStatus = (message) => {
@@ -988,7 +988,7 @@ initializeUltron();
 
   try {
     if (!RECAPTCHA_ENTERPRISE_SITE_KEY ||
-        RECAPTCHA_ENTERPRISE_SITE_KEY === "PASTE_RECAPTCHA_ENTERPRISE_SITE_KEY_HERE") {
+        RECAPTCHA_ENTERPRISE_SITE_KEY === "6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K") {
       throw new Error("Add the reCAPTCHA Enterprise site key in this file first.");
     }
 
@@ -997,7 +997,7 @@ initializeUltron();
 
     // App Check must initialize before Firebase AI Logic is used.
     initializeAppCheck(firebaseApp, {
-      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+      provider: new ReCaptchaEnterpriseProvider(6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K),
       isTokenAutoRefreshEnabled: true
     });
 
