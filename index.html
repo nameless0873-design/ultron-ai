@@ -1,1 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULTRON 14.4 • VOICE 2.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#16cfff;--cyan:#8ceeff;--bg:#020914;--panel:#071827}
+body{
+ background:var(--bg);color:#d8f5ff;font-family:Arial,sans-serif;
+ background-image:linear-gradient(#0a294022 1px,transparent 1px),
+ linear-gradient(90deg,#0a294022 1px,transparent 1px);
+ background-size:25px 25px;overflow-x:hidden
+}
+header{
+ height:65px;border-bottom:1px solid #167da0;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:10px 22px;background:#03101bee;
+ position:sticky;top:0;z-index:10
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.logo span{color:var(--blue)}
+.topinfo{text-align:right;font-size:12px;color:#83cce0}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr) 260px;gap:12px;padding:12px}
+.panel{
+ background:linear-gradient(145deg,#0a2032ee,#04101dee);
+ border:1px solid #126184;border-radius:8px;
+ box-shadow:0 0 15px #008dcc22;padding:13px;margin-bottom:12px
+}
+.panel h3{font-size:12px;color:var(--cyan);letter-spacing:2px;margin-bottom:13px}
+.nav button{
+ width:100%;padding:14px 10px;margin:4px 0;background:#071a2b;
+ border:1px solid transparent;color:#bdeeff;text-align:left;
+ border-radius:5px;cursor:pointer;font-size:14px
+}
+.nav button:hover,.nav button.active{border-color:var(--blue);background:#07334a}
+.small{font-size:11px;color:#72aabd}
+.data{font-size:12px;line-height:1.8;color:#a9d9e9;overflow-wrap:anywhere}
+.center{text-align:center;min-width:0}
+.metric{margin:13px 0}
+.metric-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.bar{height:6px;background:#102e40;border-radius:10px;margin-top:7px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);box-shadow:0 0 9px var(--blue);transition:width .5s}
+.action,.quick button{
+ background:#08253a;border:1px solid #167da0;color:#c9f5ff;
+ border-radius:6px;padding:12px 8px;cursor:pointer
+}
+.action:hover,.quick button:hover{background:#075075}
+.reactor-stage{
+ width:min(350px,80vw);aspect-ratio:1;margin:12px auto;
+ position:relative;display:grid;place-items:center;perspective:900px
+}
+.reactor{width:88%;height:88%;position:relative;display:grid;place-items:center;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+.reactor-ring{position:absolute;inset:5%;border-radius:50%;border:2px solid #27cfff;box-shadow:0 0 12px #00bfff,inset 0 0 12px #00bfff55}
+.ring-one{animation:spin 12s linear infinite}
+.ring-two{inset:13%;border:2px dashed #a0efff;animation:reverse 17s linear infinite}
+.ring-three{inset:23%;border:4px double #168dbb;animation:spin 9s linear infinite}
+.ring-four{inset:31%;border:1px solid #7ceaff;animation:reverse 6s linear infinite}
+.reactor-core{
+ width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#e8ffff,#75eaff 16%,#168dbb 48%,#031d36 75%);
+ box-shadow:0 0 20px #16cfff,0 0 60px #008dcc;
+ color:#001321;font-size:55px;font-weight:bold;animation:pulse 2s infinite alternate
+}
+.orbit{position:absolute;inset:0;border:1px solid #6deaff88;border-radius:50%;transform:rotateX(68deg);animation:spin 8s linear infinite}
+.orbit.two{transform:rotateX(68deg) rotateZ(40deg);animation:reverse 11s linear infinite}
+.orbit-dot{position:absolute;top:8%;left:50%;width:9px;height:9px;background:white;border-radius:50%;box-shadow:0 0 14px #16cfff}
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#8ceeff;box-shadow:0 0 10px #16cfff;animation:particle 3s infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes reverse{to{transform:rotate(-360deg)}}
+@keyframes pulse{to{filter:brightness(1.4);transform:scale(1.04)}}
+@keyframes float{50%{transform:translateY(-7px) rotateX(5deg)}}
+@keyframes particle{to{transform:translateY(-15px);opacity:.3}}
+.system-name{font-size:clamp(25px,5vw,42px);letter-spacing:7px;text-shadow:0 0 15px #00bfff}
+.tagline{font-size:10px;letter-spacing:4px;color:#4bbbdc;margin:8px}
+.energy-bar{width:65%;height:5px;background:#123044;margin:8px auto;border-radius:10px;overflow:hidden}
+.energy-fill{height:100%;width:85%;background:#26dfff;box-shadow:0 0 12px #16cfff}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.graph{height:55px;width:100%;display:block}
+.clock{font-size:25px;letter-spacing:3px}
+.chatbox{height:250px;overflow:auto;background:#020c16;border:1px solid #14516c;padding:10px;border-radius:5px}
+.msg{font-size:13px;line-height:1.5;padding:9px;margin:6px 0;border-radius:5px;white-space:pre-wrap}
+.user{background:#10354b;text-align:right}
+.bot{background:#071e2e;border-left:2px solid var(--blue)}
+.chatrow{display:flex;gap:6px;margin-top:8px}
+input{min-width:0;flex:1;background:#03111d;border:1px solid #176080;color:white;padding:12px;border-radius:5px}
+textarea{width:100%;height:100px;background:#03111d;color:white;border:1px solid #176080;padding:10px}
+.screen{display:none}.screen.active{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat-card{background:#061523;border:1px solid #12516d;border-radius:6px;padding:11px;min-width:0}
+.stat-card b{display:block;color:#7ceaff;font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+.stat-card span{font-size:10px;color:#83b9cb;letter-spacing:1px}
+.footer{text-align:center;color:#477d91;font-size:10px;padding:15px}
+@media(max-width:950px){.layout{grid-template-columns:170px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:650px){header{padding:10px}.layout{display:block;padding:8px}.left{display:none}.right{display:block}.quick{grid-template-columns:repeat(4,1fr)}.system-name{letter-spacing:4px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">◈ ULTRON <span>14.4</span></div>
+ <div class="topinfo">
+  <span id="onlineStatus">● SYSTEM ONLINE</span><br>
+  <span id="topClock">--:--:--</span>
+ </div>
+</header>
 
+<div class="layout">
+<aside class="left" id="leftPanel">
+ <div class="panel nav">
+  <h3>MAIN MENU</h3>
+  <button class="active" onclick="showScreen('home',this)">◈ Overview</button>
+  <button onclick="showScreen('assistant',this)">✧ AI Assistant</button>
+  <button onclick="showScreen('dashboard',this)">▦ Device Monitor</button>
+  <button onclick="showScreen('memory',this)">◉ Memory Bank</button>
+  <button onclick="showScreen('tools',this)">⚙ Tools</button>
+  <button onclick="showScreen('settings',this)">☷ Settings</button>
+ </div>
+ <div class="panel">
+  <h3>AI CORE STATUS</h3>
+  <div class="data">Core: ACTIVE<br>Mode: LOCAL BRAIN<br>Security: NORMAL<br>Version: 14.4</div>
+ </div>
+ <button class="action" style="width:100%" onclick="toggleVoice()">🎙 Voice Assistant</button>
+</aside>
+
+<main>
+<section class="screen active" id="home">
+ <div class="panel center">
+  <div class="small">ULTRON SYSTEMS • CENTRAL COMMAND</div>
+  <div class="reactor-stage">
+   <div class="reactor">
+    <div class="reactor-ring ring-one"></div>
+    <div class="reactor-ring ring-two"></div>
+    <div class="reactor-ring ring-three"></div>
+    <div class="reactor-ring ring-four"></div>
+    <div class="orbit"><span class="orbit-dot"></span></div>
+    <div class="orbit two"><span class="orbit-dot"></span></div>
+    <div class="reactor-core">U</div>
+   </div>
+   <div class="particles" id="particles"></div>
+  </div>
+  <div class="system-name">ULTRON</div>
+  <div class="tagline">SMARTER • FASTER • STRONGER</div>
+  <div class="small">REACTOR ENERGY: <span id="energyText">85%</span></div>
+  <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+  <div class="small" id="coreStatus">REACTOR CORE: STABLE</div>
+ </div>
+
+ <div class="quick">
+  <button onclick="showScreen('assistant')">✧<br>AI</button>
+  <button onclick="searchWeb()">⌕<br>Search</button>
+  <button onclick="showScreen('tools')">⚙<br>Tools</button>
+  <button onclick="showScreen('dashboard')">▦<br>Monitor</button>
+ </div>
+
+ <div class="panel">
+  <h3>LIVE SYSTEM ACTIVITY</h3>
+  <canvas class="graph" id="mainGraph"></canvas>
+  <div class="data" id="activityLog">ULTRON initialized...</div>
+ </div>
+</section>
+
+<section class="screen" id="assistant">
+ <div class="panel">
+  <h3>ULTRON AI • CONVERSATION</h3>
+  <div class="chatbox" id="chatbox">
+   <div class="msg bot">ULTRON 14.4 online. Voice systems upgraded. How can I assist you?</div>
+  </div>
+  <div class="chatrow">
+   <input id="userInput" placeholder="Ask ULTRON anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+   <button class="action" onclick="sendMessage()">SEND</button>
+  </div>
+  <div class="chatrow">
+   <button class="action" onclick="toggleVoice()">🎙 Speak</button>
+   <button class="action" onclick="searchWeb()">Google Search</button>
+   <button class="action" onclick="clearChat()">Clear Chat</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="dashboard">
+ <div class="panel">
+  <h3>LIVE DEVICE INTELLIGENCE</h3>
+  <div class="stat-grid">
+   <div class="stat-card"><span>BATTERY</span><b id="batteryValue">--</b><div class="small" id="batteryStatus">Checking...</div></div>
+   <div class="stat-card"><span>RAM ESTIMATE</span><b id="ramValue">--</b><div class="small">Browser-reported</div></div>
+   <div class="stat-card"><span>CPU CORES</span><b id="cpuValue">--</b><div class="small">Logical processors</div></div>
+   <div class="stat-card"><span>NETWORK</span><b id="networkValue">--</b><div class="small" id="onlineValue">Checking...</div></div>
+   <div class="stat-card"><span>SCREEN</span><b id="screenValue">--</b><div class="small" id="pixelValue">Pixel ratio</div></div>
+   <div class="stat-card"><span>ORIENTATION</span><b id="orientationValue">--</b><div class="small">Display orientation</div></div>
+   <div class="stat-card"><span>STORAGE USED</span><b id="storageValue">--</b><div class="small" id="storageDetail">Browser storage</div></div>
+   <div class="stat-card"><span>CONNECTION SPEED</span><b id="speedValue">--</b><div class="small">Estimated downlink</div></div>
+  </div>
+  <button class="action" style="margin-top:12px" onclick="scanDevice()">↻ SCAN DEVICE NOW</button>
+ </div>
+
+ <div class="panel">
+  <h3>BATTERY LEVEL</h3>
+  <div class="metric-row"><span>Current level</span><b id="batteryPercent">--</b></div>
+  <div class="bar"><div class="fill" id="batteryBar"></div></div>
+ </div>
+
+ <div class="panel">
+  <h3>BROWSER STORAGE</h3>
+  <div class="metric-row"><span>Usage</span><b id="storagePercent">--</b></div>
+  <div class="bar"><div class="fill" id="storageBar"></div></div>
+  <div class="data" id="storageInfo">Waiting for scan...</div>
+ </div>
+
+ <div class="panel">
+  <h3>LIVE PERFORMANCE VISUALIZATION</h3>
+  <canvas class="graph" id="deviceGraph"></canvas>
+  <div class="data" id="performanceInfo">Visual activity graph — not actual system FPS.</div>
+ </div>
+
+ <div class="panel">
+  <h3>DETAILED DEVICE INFORMATION</h3>
+  <div class="data" id="deviceInfo">Scanning...</div>
+ </div>
+</section>
+
+<section class="screen" id="memory">
+ <div class="panel">
+  <h3>ULTRON MEMORY BANK</h3>
+  <div class="data" id="memoryList">No saved memories yet.</div>
+  <div class="chatrow">
+   <input id="memoryInput" placeholder="Save a memory...">
+   <button class="action" onclick="saveMemory()">SAVE</button>
+  </div>
+  <button class="action" onclick="clearMemory()">Clear Memory</button>
+ </div>
+</section>
+
+<section class="screen" id="tools">
+ <div class="panel">
+  <h3>SMART CALCULATOR</h3>
+  <div class="chatrow">
+   <input id="calcInput" placeholder="Example: 25*4+10">
+   <button class="action" onclick="calculate()">CALCULATE</button>
+  </div>
+  <p class="data" id="calcResult"></p>
+ </div>
+ <div class="panel">
+  <h3>QUICK SEARCH</h3>
+  <div class="chatrow">
+   <input id="searchInput" placeholder="Search the internet...">
+   <button class="action" onclick="searchWeb()">SEARCH</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>NOTES</h3>
+  <textarea id="notes" placeholder="Write your notes..."></textarea>
+  <button class="action" onclick="saveNotes()">Save Notes</button>
+ </div>
+</section>
+
+<section class="screen" id="settings">
+ <div class="panel">
+  <h3>SYSTEM SETTINGS</h3>
+  <p class="data">ULTRON 14.4 • VOICE 2.0 EDITION</p>
+  <h3 style="margin-top:18px">VOICE 2.0 CONTROL</h3>
+  <p class="data">Choose an available device voice and adjust the ULTRON sound.</p>
+  <div class="data" style="margin:10px 0 5px">VOICE PROFILE</div>
+  <select id="voiceChoice" style="width:100%;background:#03111d;color:#d8f5ff;border:1px solid #176080;padding:11px;border-radius:5px">
+   <option value="">System default voice</option>
+  </select>
+  <div class="data" style="margin:12px 0 5px">DEPTH / PITCH: <b id="pitchValue">0.75</b></div>
+  <input id="voicePitch" type="range" min="0.5" max="1.2" step="0.05" value="0.75" style="width:100%">
+  <div class="data" style="margin:12px 0 5px">SPEAKING SPEED: <b id="rateValue">0.90</b></div>
+  <input id="voiceRate" type="range" min="0.75" max="1.2" step="0.05" value="0.9" style="width:100%">
+  <div class="data" style="margin:12px 0 5px">VOLUME: <b id="volumeValue">1.00</b></div>
+  <input id="voiceVolume" type="range" min="0" max="1" step="0.05" value="1" style="width:100%">
+  <div class="chatrow">
+   <button class="action" onclick="testVoice()">▶ TEST VOICE</button>
+   <button class="action" onclick="toggleSound()">Toggle Voice Output</button>
+  </div>
+  <button class="action" style="margin-top:10px" onclick="scanDevice()">Refresh Device Data</button>
+  <button class="action" onclick="clearChat()">Clear Conversation</button>
+ </div>
+</section>
+</main>
+
+<aside class="right">
+ <div class="panel">
+  <h3>LIVE CLOCK</h3>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="data" id="date">Loading date...</div>
+ </div>
+ <div class="panel">
+  <h3>SYSTEM INFORMATION</h3>
+  <div class="metric">
+   <div class="metric-row"><span>Battery</span><b id="batteryText">--</b></div>
+   <div class="bar"><div class="fill" id="batteryBarSide"></div></div>
+  </div>
+  <div class="metric">
+   <div class="metric-row"><span>Storage quota</span><b id="storageText">--</b></div>
+   <div class="bar"><div class="fill" id="storageBarSide"></div></div>
+  </div>
+  <div class="metric">
+   <div class="metric-row"><span>RAM estimate</span><b id="ramText">--</b></div>
+   <div class="bar"><div class="fill" id="ramBar"></div></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>NETWORK STATUS</h3>
+  <div class="data" id="networkInfo">Checking connection...</div>
+  <div class="data" id="screenInfo"></div>
+ </div>
+ <div class="panel">
+  <h3>ULTRON MESSAGE</h3>
+  <div class="data" id="statusMessage">All systems ready.</div>
+ </div>
+</aside>
+</div>
+
+<div class="footer">ULTRON SYSTEMS • ULTRON 14.4 • VOICE 2.0 EDITION</div>
+<script>
+const $=id=>document.getElementById(id);
+let soundEnabled=true;
+const VOICE_SETTINGS_KEY="u144_voice_settings";
+let voiceSettings={voiceURI:"",pitch:0.75,rate:0.9,volume:1};
+try{
+ const savedVoiceSettings=JSON.parse(localStorage.getItem(VOICE_SETTINGS_KEY)||"null");
+ if(savedVoiceSettings)voiceSettings={...voiceSettings,...savedVoiceSettings};
+}catch(e){}
+
+let memories=JSON.parse(localStorage.getItem("u143_memories")||"[]");
+let chatHistory=JSON.parse(localStorage.getItem("u143_chat")||"[]");
+
+function logActivity(message){
+ $("activityLog").textContent=new Date().toLocaleTimeString()+" — "+message;
+}
+
+function addMessage(text,type){
+ const box=$("chatbox");
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+ chatHistory.push({text,type});
+ chatHistory=chatHistory.slice(-60);
+ localStorage.setItem("u143_chat",JSON.stringify(chatHistory));
+}
+
+function restoreChat(){
+ chatHistory.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="msg "+m.type;
+  div.textContent=m.text;
+  $("chatbox").appendChild(div);
+ });
+}
+
+function clearChat(){
+ chatHistory=[];
+ localStorage.removeItem("u143_chat");
+ $("chatbox").innerHTML='<div class="msg bot">Conversation cleared. ULTRON is ready.</div>';
+}
+
+function saveVoiceSettings(){
+ voiceSettings.pitch=Number($("voicePitch").value);
+ voiceSettings.rate=Number($("voiceRate").value);
+ voiceSettings.volume=Number($("voiceVolume").value);
+ voiceSettings.voiceURI=$("voiceChoice").value;
+ $("pitchValue").textContent=voiceSettings.pitch.toFixed(2);
+ $("rateValue").textContent=voiceSettings.rate.toFixed(2);
+ $("volumeValue").textContent=voiceSettings.volume.toFixed(2);
+ localStorage.setItem(VOICE_SETTINGS_KEY,JSON.stringify(voiceSettings));
+}
+
+function loadAvailableVoices(){
+ if(!("speechSynthesis" in window))return;
+ const select=$("voiceChoice");
+ const voices=speechSynthesis.getVoices();
+ const previous=voiceSettings.voiceURI||select.value;
+ select.innerHTML='<option value="">System default voice</option>';
+ voices.forEach((voice,index)=>{
+  const option=document.createElement("option");
+  option.value=voice.voiceURI;
+  option.textContent=voice.name+" ("+voice.lang+")";
+  select.appendChild(option);
+ });
+ if(previous&&voices.some(v=>v.voiceURI===previous))select.value=previous;
+ else select.value="";
+}
+
+function setupVoiceControls(){
+ $("voicePitch").value=voiceSettings.pitch;
+ $("voiceRate").value=voiceSettings.rate;
+ $("voiceVolume").value=voiceSettings.volume;
+ $("voicePitch").addEventListener("input",saveVoiceSettings);
+ $("voiceRate").addEventListener("input",saveVoiceSettings);
+ $("voiceVolume").addEventListener("input",saveVoiceSettings);
+ $("voiceChoice").addEventListener("change",saveVoiceSettings);
+ saveVoiceSettings();
+ loadAvailableVoices();
+ if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged=loadAvailableVoices;
+ }
+}
+
+function speak(text){
+ if(!soundEnabled||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(String(text));
+ msg.lang=ultronIsHindi(text)?"hi-IN":"en-IN";
+ msg.pitch=voiceSettings.pitch;
+ msg.rate=voiceSettings.rate;
+ msg.volume=voiceSettings.volume;
+ const voices=speechSynthesis.getVoices();
+ const selected=voices.find(v=>v.voiceURI===voiceSettings.voiceURI);
+ if(selected)msg.voice=selected;
+ speechSynthesis.speak(msg);
+}
+
+function testVoice(){
+ saveVoiceSettings();
+ speak("System online. I am ULTRON. All voice systems are operating at maximum efficiency.");
+ $("statusMessage").textContent="Testing ULTRON Voice 2.0.";
+}
+
+
+// ULTRON OFFLINE KNOWLEDGE: empty starter list; add custom answers with the teach command
+const ULTRON_KNOWLEDGE = [];
+let ultronCustomKnowledge=[];
+try{ultronCustomKnowledge=JSON.parse(localStorage.getItem("u144_custom_knowledge")||"[]");}catch(e){ultronCustomKnowledge=[];}
+let ultronRecognitionLanguage=localStorage.getItem("u144_recognition_language")||"en-IN";
+function ultronNormalize(text){
+ return String(text||"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+}
+function ultronTokens(text){
+ const stop=new Set(["what","is","are","the","a","an","of","to","in","on","for","and","do","does","can","you","please","tell","me","about","explain","answer","this","question","briefly","simple","words","i","want","know","could","give","it","how","many","which","who","क्या","है","हैं","का","की","के","को","में","से","और","एक","यह","इस","कृपया","मुझे","बताइए","बताओ","समझाइए","समझाएं","उत्तर","प्रश्न","आप","कर","सकते","हूँ","होता","होती","होते","कौन","कितने","किस","पर"]);
+ return ultronNormalize(text).split(" ").filter(w=>w.length>1&&!stop.has(w));
+}
+function ultronFindKnowledge(query){
+ const qTokens=ultronTokens(query); if(!qTokens.length)return null;
+ const qSet=new Set(qTokens); let best=null,bestScore=0;
+ const all=ULTRON_KNOWLEDGE.concat(ultronCustomKnowledge);
+ for(const item of all){
+  const tokens=ultronTokens(item.q||item.question||""); if(!tokens.length)continue;
+  let overlap=0; for(const token of new Set(tokens))if(qSet.has(token))overlap++;
+  const score=overlap/Math.max(1,qSet.size);
+  if(score>bestScore){bestScore=score;best=item;}
+ }
+ return bestScore>=0.34?best:null;
+}
+function ultronIsHindi(text){return /[\u0900-\u097F]/.test(String(text||""));}
+function ultronTeach(command){
+ const parts=command.split("|").map(x=>x.trim());
+ if(parts.length<3)return "Teaching format: teach: question | English answer | Hindi answer";
+ const item={q:parts[0],a:parts[1],aHi:parts[2],lang:"custom"};
+ ultronCustomKnowledge.push(item); ultronCustomKnowledge=ultronCustomKnowledge.slice(-500);
+ localStorage.setItem("u144_custom_knowledge",JSON.stringify(ultronCustomKnowledge));
+ return "New knowledge saved locally. ULTRON can now use this answer.";
+}
+
+function getReply(q){
+ const s=q.toLowerCase().trim();
+ if(s.startsWith("teach:"))return ultronTeach(q.slice(6).trim());
+ if(s==="switch to hindi"||s==="language hindi"||s==="हिंदी भाषा"){
+  ultronRecognitionLanguage="hi-IN";localStorage.setItem("u144_recognition_language",ultronRecognitionLanguage);
+  return "Hindi voice recognition selected. अब आप हिंदी में बोल सकते हैं।";
+ }
+ if(s==="switch to english"||s==="language english"||s==="अंग्रेज़ी भाषा"){
+  ultronRecognitionLanguage="en-IN";localStorage.setItem("u144_recognition_language",ultronRecognitionLanguage);
+  return "English voice recognition selected.";
+ }
+ if(s.includes("how many questions")||s.includes("knowledge database size")||s.includes("कितने सवाल"))
+  return "My built-in offline knowledge list is currently empty. You can teach me answers using: teach: question | English answer | Hindi answer. I can also use Gemini when connected.";
+
+
+ if(/^(hi|hello|hey|hii)\b/.test(s))
+  return "Hello! ULTRON 14.3 is online. What can I do for you?";
+
+ if(s.includes("your name")||s.includes("who are you"))
+  return "I am ULTRON 14.4, your personal browser-based AI assistant.";
+
+ if(s.includes("time"))
+  return "The current time is "+new Date().toLocaleTimeString();
+
+ if(s.includes("date")||s.includes("today"))
+  return "Today's date is "+new Date().toLocaleDateString();
+
+ if(s.includes("how are you"))
+  return "All local systems are running. Ready for your commands.";
+
+ if(s.includes("help"))
+  return "I can answer basic questions, save memories, calculate sums, open Google Search and show device information.";
+
+ if(s.startsWith("remember ")||s.startsWith("save ")){
+  const fact=q.replace(/^(remember|save)\s+/i,"");
+  memories.push(fact);
+  memories=memories.slice(-100);
+  localStorage.setItem("u143_memories",JSON.stringify(memories));
+  updateMemoryList();
+  return "Memory saved successfully: "+fact;
+ }
+
+ if(s.includes("what do you remember")||s.includes("show memory"))
+  return memories.length
+   ?"Saved memories:\n"+memories.map((m,i)=>(i+1)+". "+m).join("\n")
+   :"Your memory bank is empty.";
+
+ if(s.includes("clear memory")){
+  clearMemory();
+  return "Memory bank cleared.";
+ }
+
+ if(s.includes("open google")){
+  window.open("https://www.google.com","_blank");
+  return "Opening Google.";
+ }
+
+ if(s.includes("open youtube")){
+  window.open("https://www.youtube.com","_blank");
+  return "Opening YouTube.";
+ }
+
+ if(s.startsWith("search ")){
+  const query=q.slice(7).trim();
+  if(query)window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank");
+  return "Opening search results for "+query;
+ }
+
+ const knowledgeMatch=ultronFindKnowledge(q);
+ if(knowledgeMatch){
+  if(ultronIsHindi(q))return knowledgeMatch.aHi||knowledgeMatch.a||"इस विषय की जानकारी उपलब्ध नहीं है।";
+  return knowledgeMatch.a||knowledgeMatch.aHi||"I do not have an answer for that yet.";
+ }
+
+ if(/^[0-9+\-*/().%\s]+$/.test(s)&&/[0-9]/.test(s)){
+  const result=safeCalculate(s);
+  return result===null?"Invalid calculation.":"The answer is "+result;
+ }
+
+ if(s.includes("ultron")&&s.includes("version"))
+  return "I am running ULTRON 14.4.";
+
+ if(s.includes("thank"))
+  return "You're welcome. ULTRON is ready.";
+
+ if(s.includes("what is ai"))
+  return "Artificial Intelligence allows computers to perform tasks that normally require human intelligence.";
+
+ if(s.includes("solar system"))
+  return "The Solar System consists of the Sun, eight planets and many other orbiting objects.";
+
+ if(s.includes("mars"))
+  return "Mars is the fourth planet from the Sun, often called the Red Planet.";
+
+ if(s.includes("gravity"))
+  return "Gravity is the force of attraction between objects that have mass.";
+
+ if(s.includes("battery"))
+  return "Open Device Monitor to see battery information when your browser supports it.";
+
+ if(s.includes("storage"))
+  return "Open Device Monitor to check browser storage usage and quota.";
+
+ if(s.includes("reactor"))
+  return "The holographic reactor is active with animated energy effects.";
+
+ return "__ULTRON_GEMINI_FALLBACK__";
+}
+
+function safeCalculate(expression){
+ if(!/^[0-9+\-*/().%\s]+$/.test(expression))return null;
+ try{
+  const tokens=expression.match(/\d+(?:\.\d+)?|[()+\-*/%]/g);
+  if(!tokens||tokens.join("")!==expression.replace(/\s/g,""))return null;
+  let pos=0;
+
+  function factor(){
+   if(tokens[pos]==="+"){pos++;return factor();}
+   if(tokens[pos]==="-"){pos++;return -factor();}
+   if(tokens[pos]==="("){
+    pos++;
+    const v=add();
+    if(tokens[pos]!==")")throw Error();
+    pos++;
+    return v;
+   }
+   const n=Number(tokens[pos++]);
+   if(!Number.isFinite(n))throw Error();
+   return n;
+  }
+
+  function multiply(){
+   let v=factor();
+   while(["*","/","%"].includes(tokens[pos])){
+    const op=tokens[pos++],n=factor();
+    if((op==="/"||op==="%")&&n===0)throw Error();
+    v=op==="*"?v*n:op==="/"?v/n:v%n;
+   }
+   return v;
+  }
+
+  function add(){
+   let v=multiply();
+   while(tokens[pos]==="+"||tokens[pos]==="-"){
+    const op=tokens[pos++],n=multiply();
+    v=op==="+"?v+n:v-n;
+   }
+   return v;
+  }
+
+  const result=add();
+  if(pos!==tokens.length||!Number.isFinite(result))return null;
+  return Number(result.toFixed(8));
+ }catch(e){return null;}
+}
+
+async function sendMessage(){
+ const input=$("userInput");
+ const q=input.value.trim();
+ if(!q)return;
+ addMessage(q,"user");
+ input.value="";
+ const reply=getReply(q);
+ if(reply!=="__ULTRON_GEMINI_FALLBACK__"){
+  setTimeout(()=>{
+   addMessage(reply,"bot");
+   speak(reply);
+   logActivity("Offline knowledge processed a command");
+  },180);
+  return;
+ }
+ $("statusMessage").textContent="Offline brain did not find an answer. Contacting Gemini...";
+ addMessage("My offline knowledge doesn't contain that answer. Connecting to Gemini...","bot");
+ try{
+  if(typeof window.ultronAskGemini!=="function")throw new Error("Firebase is not configured yet. Add your Firebase web config in the Firebase setup section of this file.");
+  const answer=await window.ultronAskGemini(q);
+  addMessage(answer,"bot");
+  speak(answer);
+  $("statusMessage").textContent="Gemini response received successfully.";
+  logActivity("Gemini answered a new question");
+ }catch(error){
+  const message="Gemini connection failed: "+(error&&error.message?error.message:"Unknown error")+". Check internet and Firebase setup.";
+  addMessage(message,"bot");
+  speak(message);
+  $("statusMessage").textContent="Gemini connection needs attention.";
+  logActivity("Gemini request failed");
+ }
+}
+
+function updateMemoryList(){
+ $("memoryList").innerHTML="";
+ if(!memories.length){
+  $("memoryList").textContent="No saved memories yet.";
+  return;
+ }
+ memories.forEach((m,i)=>{
+  const p=document.createElement("p");
+  p.className="data";
+  p.textContent=(i+1)+". "+m;
+  $("memoryList").appendChild(p);
+ });
+}
+
+function saveMemory(){
+ const input=$("memoryInput"),value=input.value.trim();
+ if(!value)return;
+ memories.push(value);
+ memories=memories.slice(-100);
+ localStorage.setItem("u143_memories",JSON.stringify(memories));
+ input.value="";
+ updateMemoryList();
+ logActivity("New memory saved");
+}
+
+function clearMemory(){
+ memories=[];
+ localStorage.removeItem("u143_memories");
+ updateMemoryList();
+}
+  function showScreen(id,button){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ const target=$(id);
+ if(target)target.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ logActivity("Opened "+id.toUpperCase()+" panel");
+}
+
+function searchWeb(){
+ const input=$("searchInput");
+ const query=input?input.value.trim():"";
+ window.open(
+  query?"https://www.google.com/search?q="+encodeURIComponent(query)
+       :"https://www.google.com",
+  "_blank"
+ );
+}
+
+function calculate(){
+ const result=safeCalculate($("calcInput").value.trim());
+ $("calcResult").textContent=result===null?"Invalid calculation":"Result: "+result;
+}
+
+function saveNotes(){
+ localStorage.setItem("u143_notes",$("notes").value);
+ $("statusMessage").textContent="Notes saved successfully.";
+}
+
+function loadNotes(){
+ $("notes").value=localStorage.getItem("u143_notes")||"";
+}
+
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ $("statusMessage").textContent="Voice output "+(soundEnabled?"enabled":"disabled");
+}
+
+function toggleVoice(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  $("statusMessage").textContent="Speech recognition is not supported.";
+  return;
+ }
+ const recognition=new Recognition();
+ recognition.lang=ultronRecognitionLanguage;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{$("statusMessage").textContent="Listening...";};
+ recognition.onresult=e=>{
+  $("userInput").value=e.results[0][0].transcript;
+  showScreen("assistant");
+  sendMessage();
+ };
+ recognition.onerror=e=>{
+  $("statusMessage").textContent="Voice error: "+e.error;
+ };
+ recognition.onend=()=>{
+  if($("statusMessage").textContent==="Listening...")
+   $("statusMessage").textContent="Voice session ended.";
+ };
+ try{recognition.start();}
+ catch(e){$("statusMessage").textContent="Could not start microphone.";}
+}
+
+function updateClock(){
+ const now=new Date();
+ $("clock").textContent=now.toLocaleTimeString();
+ $("topClock").textContent=now.toLocaleTimeString();
+ $("date").textContent=now.toDateString();
+}
+
+let energy=85,direction=1;
+
+function updateEnergy(){
+ energy+=direction*(Math.random()*2+.4);
+ if(energy>=98){energy=98;direction=-1;}
+ if(energy<=72){energy=72;direction=1;}
+ $("energyText").textContent=Math.round(energy)+"%";
+ $("energyFill").style.width=energy+"%";
+ $("coreStatus").textContent=energy>90?"REACTOR CORE: HIGH ENERGY":
+  energy<78?"REACTOR CORE: RECHARGING":"REACTOR CORE: STABLE";
+}
+
+function createParticles(){
+ const container=$("particles");
+ container.innerHTML="";
+ for(let i=0;i<28;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.top=Math.random()*100+"%";
+  p.style.animationDelay=Math.random()*3+"s";
+  p.style.animationDuration=(2+Math.random()*3)+"s";
+  container.appendChild(p);
+ }
+}
+
+function drawGraph(id){
+ const canvas=$(id);
+ if(!canvas)return;
+ const w=Math.max(100,canvas.getBoundingClientRect().width);
+ const h=55,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;
+ canvas.height=h*dpr;
+ const ctx=canvas.getContext("2d");
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#20cfff";
+ ctx.lineWidth=2;
+ ctx.shadowBlur=8;
+ ctx.shadowColor="#20cfff";
+ ctx.beginPath();
+ for(let x=0;x<w;x+=3){
+  const y=h/2+Math.sin(x*.035+Date.now()*.001)*10+
+   Math.sin(x*.11+Date.now()*.002)*7+(Math.random()-.5)*5;
+  if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.stroke();
+}
+
+function updateNetwork(){
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ const online=navigator.onLine;
+ $("onlineStatus").textContent=online?"● SYSTEM ONLINE":"● OFFLINE";
+ $("onlineValue").textContent=online?"Online":"Offline";
+ $("networkValue").textContent=c?(c.effectiveType||"Available"):"Unavailable";
+ $("speedValue").textContent=c&&c.downlink?c.downlink+" Mbps":"Unavailable";
+ $("networkInfo").textContent=
+  (online?"Internet status: Online":"Internet status: Offline")+
+  "\nConnection estimate: "+(c?(c.effectiveType||"Available"):"Unavailable");
+ $("screenInfo").textContent="Screen: "+screen.width+" × "+screen.height;
+}
+
+function updateScreenDetails(){
+ const orientation=screen.orientation?screen.orientation.type:
+  (innerWidth>innerHeight?"landscape":"portrait");
+ $("screenValue").textContent=screen.width+"×"+screen.height;
+ $("pixelValue").textContent="Pixel ratio: "+(devicePixelRatio||1);
+ $("orientationValue").textContent=orientation;
+}
+  let batteryObject=null;
+
+function updateBattery(){
+ if(!batteryObject)return;
+ const level=Math.round(batteryObject.level*100);
+ const charging=batteryObject.charging;
+
+ $("batteryValue").textContent=level+"%";
+ $("batteryPercent").textContent=level+"%";
+ $("batteryText").textContent=level+"%";
+ $("batteryStatus").textContent=charging?"Charging":"Not charging";
+ $("batteryBar").style.width=level+"%";
+ $("batteryBarSide").style.width=level+"%";
+}
+
+async function scanDevice(){
+ $("statusMessage").textContent="Scanning device...";
+ let info=[];
+
+ info.push("ULTRON DEVICE INTELLIGENCE REPORT");
+ info.push("Browser: "+navigator.userAgent);
+ info.push("Platform: "+(navigator.platform||"Unavailable"));
+ info.push("CPU logical cores: "+(navigator.hardwareConcurrency||"Unavailable"));
+ info.push("RAM estimate: "+(navigator.deviceMemory?navigator.deviceMemory+" GB":"Unavailable"));
+ info.push("Screen resolution: "+screen.width+" × "+screen.height);
+ info.push("Pixel ratio: "+(devicePixelRatio||1));
+ info.push("Orientation: "+(screen.orientation?screen.orientation.type:"Unavailable"));
+ info.push("Internet: "+(navigator.onLine?"Online":"Offline"));
+
+ $("cpuValue").textContent=navigator.hardwareConcurrency||"N/A";
+ $("ramValue").textContent=navigator.deviceMemory?
+  navigator.deviceMemory+" GB":"N/A";
+ $("ramText").textContent=navigator.deviceMemory?
+  navigator.deviceMemory+" GB":"N/A";
+ $("ramBar").style.width=navigator.deviceMemory?
+  Math.min(100,navigator.deviceMemory/16*100)+"%":"0%";
+
+ updateScreenDetails();
+ updateNetwork();
+
+ if(navigator.getBattery){
+  try{
+   if(!batteryObject){
+    batteryObject=await navigator.getBattery();
+    batteryObject.addEventListener("levelchange",updateBattery);
+    batteryObject.addEventListener("chargingchange",updateBattery);
+   }
+   updateBattery();
+   info.push("Battery: "+Math.round(batteryObject.level*100)+"%");
+   info.push("Charging: "+(batteryObject.charging?"Yes":"No"));
+  }catch(e){
+   $("batteryValue").textContent="Unavailable";
+   $("batteryText").textContent="Unavailable";
+  }
+ }else{
+  $("batteryValue").textContent="Unsupported";
+  $("batteryText").textContent="Unsupported";
+  $("batteryStatus").textContent="Browser does not provide battery API";
+ }
+
+ if(navigator.storage&&navigator.storage.estimate){
+  try{
+   const s=await navigator.storage.estimate();
+   const used=s.usage||0;
+   const quota=s.quota||0;
+   const mb=n=> (n/1024/1024).toFixed(2);
+
+   info.push("Browser storage used: "+mb(used)+" MB");
+   info.push("Browser storage quota: "+mb(quota)+" MB");
+
+   $("storageValue").textContent=mb(used)+" MB";
+   $("storageText").textContent=mb(quota)+" MB";
+   $("storageDetail").textContent=mb(used)+" MB used";
+   $("storageInfo").textContent=
+    "Usage: "+mb(used)+" MB\nQuota: "+mb(quota)+" MB";
+
+   const percent=quota?Math.min(100,used/quota*100):0;
+   $("storagePercent").textContent=percent.toFixed(1)+"%";
+   $("storageBar").style.width=percent+"%";
+   $("storageBarSide").style.width=percent+"%";
+  }catch(e){
+   $("storageValue").textContent="Unavailable";
+  }
+ }else{
+  $("storageValue").textContent="Unsupported";
+ }
+
+ $("deviceInfo").textContent=info.join("\n");
+
+ $("performanceInfo").textContent=
+  "Performance visualization is animated. Actual Android system FPS and CPU temperature are not available through this webpage.";
+
+ $("statusMessage").textContent="Device scan completed successfully.";
+ logActivity("Device intelligence scan completed");
+}
+
+function initializeUltron(){
+ setupVoiceControls();
+ updateClock();
+ updateNetwork();
+ updateScreenDetails();
+ createParticles();
+ updateMemoryList();
+ loadNotes();
+ restoreChat();
+ scanDevice();
+
+ setInterval(updateClock,1000);
+ setInterval(updateEnergy,150);
+ setInterval(()=>drawGraph("mainGraph"),150);
+ setInterval(()=>drawGraph("deviceGraph"),150);
+
+ // Refresh available device readings every 15 seconds
+ setInterval(scanDevice,15000);
+
+ window.addEventListener("online",updateNetwork);
+ window.addEventListener("offline",updateNetwork);
+ window.addEventListener("resize",updateScreenDetails);
+ window.addEventListener("resize",()=>{
+  drawGraph("mainGraph");
+  drawGraph("deviceGraph");
+ });
+
+ if(screen.orientation){
+  screen.orientation.addEventListener("change",updateScreenDetails);
+ }
+
+ logActivity("ULTRON 14.4 Voice 2.0 initialized successfully");
+}
+
+initializeUltron();
+</script>
+
+<!-- ULTRON GEMINI CONNECTION: Firebase AI Logic (Web CDN modules) -->
+<script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+ import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-ai.js";
+
+ // Paste the Firebase Web App configuration from Firebase Console here.
+ // These Firebase web config values identify the app; never put a Gemini secret key here.
+ const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_WEB_API_KEY_HERE",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID_HERE",
+  appId: "PASTE_FIREBASE_APP_ID_HERE"
+ };
+
+ try {
+  const configReady = firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY_HERE" &&
+   firebaseConfig.projectId !== "PASTE_PROJECT_ID_HERE" &&
+   firebaseConfig.appId !== "PASTE_FIREBASE_APP_ID_HERE";
+  if (!configReady) throw new Error("Firebase web configuration has not been added yet.");
+  const firebaseApp = initializeApp(firebaseConfig);
+  const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });
+  const model = getGenerativeModel(ai, { model: "gemini-2.5-flash" });
+
+  window.ultronAskGemini = async function(question) {
+   const prompt = "You are ULTRON 14.4, a helpful, accurate assistant. Answer clearly and simply. If unsure, say so. Do not claim to control the user's device. User question: " + question;
+   const result = await model.generateContent(prompt);
+   const answer = result.response.text();
+   if (!answer || !answer.trim()) throw new Error("Gemini returned an empty answer.");
+   return answer.trim();
+  };
+  const status = document.getElementById("statusMessage");
+  if (status) status.textContent = "Firebase AI Logic initialized. Gemini fallback is ready.";
+ } catch (error) {
+  console.error("ULTRON Firebase setup:", error);
+  window.ultronAskGemini = null;
+ }
+  
+<script type="module">
+  // 1. Import Firebase SDK
+  import {
+    initializeApp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import {
+    getAI,
+    getGenerativeModel,
+    GoogleAIBackend
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js";
+
+  // 2. Your Firebase Web App configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBZ_fCtwsnKPmHJ_Yco5oQxZOu_RvXPTV4",
+  authDomain: "ultron-ai-ae8d4.firebaseapp.com",
+  projectId: "ultron-ai-ae8d4",
+  storageBucket: "ultron-ai-ae8d4.firebasestorage.app",
+  messagingSenderId: "543353579502",
+  appId: "1:543353579502:web:4a9586f90b28d3a57050ff",
+  measurementId: "G-RYSQDJ4VT5"
+};
+
+  // 3. Initialize Firebase
+  const firebaseApp = initializeApp(firebaseConfig);
+
+  // 4. Connect Gemini Developer API
+  const ai = getAI(firebaseApp, {
+    backend: new GoogleAIBackend()
+  });
+
+  // 5. Create Gemini model
+  const model = getGenerativeModel(ai, {
+    model: "gemini-4-hydrogen"
+  });
+
+  // 6. ULTRON AI response function
+  window.askGemini = async function(prompt) {
+    try {
+      const result = await model.generateContent(prompt);
+      return result.response.text();
+    } catch (error) {
+      console.error("ULTRON AI Error:", error);
+      return "ULTRON connection error. Please check Firebase setup.";
+    }
+  };
+
+  // 7. Test Gemini connection
+  window.testGemini = async function() {
+    const answer = await window.askGemini(
+      "Introduce yourself as ULTRON AI in two sentences."
+    );
+    console.log("ULTRON:", answer);
+  };
+
+  console.log("ULTRON Gemini module initialized.");
+</script>
+
+</body>
+</html>
