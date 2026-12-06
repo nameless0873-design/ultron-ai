@@ -987,8 +987,13 @@ initializeUltron();
   setStatus("Connecting to Firebase App Check and Gemini...");
 
   try {
-    if (!RECAPTCHA_ENTERPRISE_SITE_KEY ||
-        RECAPTCHA_ENTERPRISE_SITE_KEY === "6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K") {
+  if (
+  !RECAPTCHA_ENTERPRISE_SITE_KEY ||
+  RECAPTCHA_ENTERPRISE_SITE_KEY ===
+  "6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K"
+) {
+  throw new Error("Add the reCAPTCHA Enterprise site key first.");
+ }  {
       throw new Error("Add the reCAPTCHA Enterprise site key in this file first.");
     }
 
@@ -997,7 +1002,9 @@ initializeUltron();
 
     // App Check must initialize before Firebase AI Logic is used.
     initializeAppCheck(firebaseApp, {
-      provider: new ReCaptchaEnterpriseProvider(6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K),
+      provider: new ReCaptchaEnterpriseProvider(
+  6LeA4kAuAAAAAMIvv-W8inlGWe_8YuV3YLx-F-4K
+),
       isTokenAutoRefreshEnabled: true
     });
 
