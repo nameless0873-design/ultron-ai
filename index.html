@@ -171,6 +171,16 @@ if(/\b(stop speaking|stop voice|silence)\b/.test(t)){if("speechSynthesis"in wind
 else if(/\b(what time|tell me the time|current time)\b/.test(t))result="The time is "+new Date().toLocaleTimeString()+".";
 else if(/\b(date today|today's date|what date)\b/.test(t))result="Today is "+new Date().toLocaleDateString()+".";
 else if(/\b(show|check).*(device info|device information|system info|system information)\b/.test(t)||t==="device information"){info();result="This device is "+deviceName+". Screen resolution is "+screen.width+" by "+screen.height+"."}
+ else if(/^play\s+(.+?)(?:\s+on\s+spotify)?$/i.test(cmd)){
+ const song=cmd.replace(/^play\s+/i,"").replace(/\s+on\s+spotify$/i,"").trim();
+ result=openSite("https://open.spotify.com/search/"+encodeURIComponent(song));
+ result="Opened Spotify search for "+song+". Choose a result to play.";
+}
+else if(/^(?:search(?:\s+for)?|google)\s+(.+?)(?:\s+on\s+google)?$/i.test(cmd)){
+ const query=cmd.replace(/^(?:search(?:\s+for)?|google)\s+/i,"").replace(/\s+on\s+google$/i,"").trim();
+ result=openSite("https://www.google.com/search?q="+encodeURIComponent(query));
+ result="Searching Google for "+query+".";
+}
 else if(/\b(check|test).*(connection|internet|network)\b/.test(t)||t==="check connection")result=navigator.onLine?"This device reports that it is online.":"This device is offline.";
 else if(/\b(open|launch|go to).*(youtube|you tube)\b/.test(t))result=openSite("https://www.youtube.com");
 else if(/\b(open|launch|go to).*(google|search)\b/.test(t))result=openSite("https://www.google.com");
