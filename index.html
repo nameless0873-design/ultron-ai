@@ -957,12 +957,12 @@ initializeUltron();
   SECURITY: Anyone who can view this HTML can copy the key.
   Use only for a private/local prototype. Do NOT publish a real key on GitHub Pages.
 */
-const ULTRON_GEMINI_API_KEY = "PASTE_YOUR_GEMINI_API_KEY_HERE";
+const ULTRON_GEMINI_API_KEY = "AQ.Ab8RN6I8nuGH64TGCgSvJeO3mPlfdBkahRXkfQU8JtBEhgaMlg";
 const ULTRON_GEMINI_MODEL = "gemini-3.8-flash";
 
 window.ultronAskGemini = async function(question) {
   const apiKey = ULTRON_GEMINI_API_KEY.trim();
-  if (!apiKey || apiKey === "PASTE_YOUR_GEMINI_API_KEY_HERE") {
+  if (!apiKey || apiKey === "AQ.Ab8RN6I8nuGH64TGCgSvJeO3mPlfdBkahRXkfQU8JtBEhgaMlg") {
     throw new Error("Gemini API key is missing. Add it in ULTRON_GEMINI_API_KEY.");
   }
 
