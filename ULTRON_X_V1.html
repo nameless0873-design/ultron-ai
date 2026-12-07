@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>ULTRON X | Command Interface</title>
+<style>
+:root{--bg:#080a0f;--panel:#111620;--panel2:#171e2a;--line:#293444;--red:#ff334f;--red2:#a8172c;--text:#edf2f8;--muted:#93a0b2;--green:#35d69a;--amber:#ffbf55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#3b101b 0,#11121a 35%,var(--bg) 70%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 5%;border-bottom:1px solid #ffffff18;background:#080a0dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-weight:900;box-shadow:0 0 20px #ff334f55;letter-spacing:-2px}.brand h1{font-size:19px;letter-spacing:3px;margin:0}.brand small{color:var(--muted);letter-spacing:2px;font-size:9px}
+.status{font-size:11px;color:var(--green);border:1px solid #35d69a55;padding:7px 10px;border-radius:20px}
+main{max-width:1150px;margin:auto;padding:22px 16px 50px}.hero{text-align:center;padding:25px 0 20px}.orb{width:145px;height:145px;border:1px solid #ff334f99;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;position:relative;box-shadow:0 0 35px #ff334f22,inset 0 0 30px #ff334f17}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ff334f66;border-radius:50%;inset:10px;animation:spin 12s linear infinite}.orb:after{inset:-8px;border-style:dashed;animation:spin 22s linear infinite reverse}.orb span{font-size:25px;font-weight:900;letter-spacing:2px;color:#ff5267;text-shadow:0 0 18px #ff334f}
+@keyframes spin{to{transform:rotate(360deg)}}.hero h2{font-size:clamp(22px,5vw,34px);margin:0 0 8px;letter-spacing:2px}.hero p{color:var(--muted);margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{background:linear-gradient(145deg,#151c27,#0e131c);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 30px #0003}.panel h3{margin:0 0 14px;font-size:13px;letter-spacing:1.5px;color:#ff7182}
+.commandbox{display:flex;gap:9px}.commandbox input{min-width:0;flex:1;background:#080d14;border:1px solid var(--line);border-radius:10px;color:white;padding:14px;font-size:14px;outline:none}.commandbox input:focus{border-color:var(--red)}
+button,select{border:1px solid #ff334f66;background:#29131b;color:#fff;border-radius:10px;padding:11px 13px;cursor:pointer;font-weight:700}button:hover{background:#481522}.primary{background:linear-gradient(135deg,#ff334f,#a8172c);border:0}.mic{width:48px;font-size:18px}.mic.listening{background:#8b1528;box-shadow:0 0 20px #ff334f88}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.row label{font-size:11px;color:var(--muted)}select{padding:10px;background:#0a1019;border-color:var(--line);font-weight:400}
+.output{margin-top:14px;background:#090e15;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:65px;font-size:13px;line-height:1.5;color:#dce4ee}.output b{color:var(--green)}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.device{background:#0b111a;border:1px solid var(--line);border-radius:12px;padding:13px}.device .ico{font-size:23px}.device strong{display:block;margin:7px 0 4px;font-size:13px}.device small{color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;background:var(--amber);border-radius:50%;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0b111a;border:1px solid var(--line);padding:12px;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.stat strong{font-size:16px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick button{font-size:12px;text-align:left;background:#101722;border-color:var(--line);font-weight:500}
+.history{max-height:230px;overflow:auto}.entry{padding:9px 0;border-bottom:1px solid #ffffff12;font-size:12px;line-height:1.4}.entry small{color:var(--muted);display:block;margin-top:3px}
+.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:12px}.wide{grid-column:1/-1}.footer{text-align:center;color:#657184;font-size:10px;margin-top:22px;letter-spacing:1px}
+@media(max-width:760px){header{padding:13px 4%}.brand h1{font-size:16px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding-top:20px}.orb{width:125px;height:125px}.commandbox{flex-wrap:wrap}.commandbox input{flex-basis:100%}.mic{flex:1}.commandbox .primary{flex:2}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">X</div><div><h1>ULTRON X</h1><small>UNIFIED COMMAND SYSTEM</small></div></div>
+ <div class="status" id="systemStatus">● SYSTEM READY</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="orb"><span>ULTRON</span></div>
+  <h2>COMMAND INTERFACE</h2>
+  <p>One assistant. Two devices. One command system.</p>
+ </section>
+
+ <section class="grid">
+  <div class="panel">
+   <h3>⌁ COMMAND CONSOLE</h3>
+   <div class="commandbox">
+    <input id="commandInput" type="text" placeholder='Try: "Open YouTube on laptop"' autocomplete="off">
+    <button class="mic" id="micBtn" title="Voice command">🎙</button>
+    <button class="primary" id="runBtn">EXECUTE</button>
+   </div>
+   <div class="row">
+    <label for="targetDevice">TARGET DEVICE</label>
+    <select id="targetDevice"><option value="auto">Automatic selection</option><option value="phone">Android phone</option><option value="laptop">Laptop</option><option value="both">Both devices</option></select>
+    <button id="speakToggle">🔊 Voice ON</button>
+   </div>
+   <div class="output" id="responseBox">ULTRON online. Awaiting your command.</div>
+   <p class="note">Voice recognition depends on browser support and microphone permission. For best results, use Chrome and allow microphone access.</p>
+  </div>
+
+  <div class="panel">
+   <h3>⌘ DEVICE NETWORK</h3>
+   <div class="devices">
+    <div class="device"><div class="ico">📱</div><strong>ANDROID</strong><small><span class="dot"></span>Dashboard active</small><div class="note" id="phoneAgent">Companion agent not connected</div></div>
+    <div class="device"><div class="ico">💻</div><strong>LAPTOP</strong><small><span class="dot"></span>Dashboard active</small><div class="note" id="laptopAgent">Python agent not connected</div></div>
+   </div>
+   <p class="note">This page runs on either device. Full remote control requires the matching companion agent to be installed and paired.</p>
+  </div>
+
+  <div class="panel">
+   <h3>▣ DEVICE INFORMATION</h3>
+   <div class="stats">
+    <div class="stat"><small>DEVICE TYPE</small><strong id="deviceType">Detecting</strong></div>
+    <div class="stat"><small>PLATFORM</small><strong id="platform">—</strong></div>
+    <div class="stat"><small>SCREEN</small><strong id="screenSize">—</strong></div>
+    <div class="stat"><small>NETWORK</small><strong id="network">—</strong></div>
+    <div class="stat"><small>MEMORY ESTIMATE</small><strong id="memory">—</strong></div>
+    <div class="stat"><small>BATTERY</small><strong id="battery">Unavailable</strong></div>
+   </div>
+   <p class="note">Browser-reported information only. Some browsers hide battery, memory and network details.</p>
+  </div>
+
+  <div class="panel">
+   <h3>⚡ QUICK COMMANDS</h3>
+   <div class="quick">
+    <button data-cmd="Open YouTube">▶ Open YouTube</button>
+    <button data-cmd="Open Google">⌕ Open Google</button>
+    <button data-cmd="Show device information">▣ Device information</button>
+    <button data-cmd="Check connection">⌁ Check connection</button>
+    <button data-cmd="What time is it">◷ Tell me the time</button>
+    <button data-cmd="Stop speaking">■ Stop voice</button>
+   </div>
+  </div>
+
+  <div class="panel wide">
+   <h3>▤ COMMAND HISTORY</h3>
+   <div class="history" id="history"><div class="entry">System initialised.<small>Waiting for first command</small></div></div>
+   <div class="row"><button id="clearHistory">CLEAR HISTORY</button><button id="stopBtn">STOP SPEECH</button></div>
+  </div>
+ </section>
+ <div class="footer">ULTRON X • VERSION 1.0 • LOCAL DASHBOARD</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let voiceEnabled=true, recognition=null, listening=false;
+const isAndroid=/Android/i.test(navigator.userAgent);
+const isApple=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isWindows=/Windows/i.test(navigator.userAgent);
+const isMac=/Macintosh|Mac OS/i.test(navigator.userAgent);
+const isLinux=/Linux/i.test(navigator.userAgent)&&!isAndroid;
+const deviceName=isAndroid?"Android phone":isApple?"Apple mobile device":isWindows?"Windows laptop/PC":isMac?"Mac":isLinux?"Linux device":"Unknown device";
+
+function speak(text){
+ if(!voiceEnabled||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.rate=.92;u.pitch=.72;u.volume=1;
+ const voices=speechSynthesis.getVoices();
+ const preferred=voices.find(v=>/en-IN|en-US|en-GB/i.test(v.lang));
+ if(preferred)u.voice=preferred;
+ speechSynthesis.speak(u);
+}
+function say(text,shouldSpeak=true){
+ $("responseBox").textContent=text;
+ if(shouldSpeak)speak(text);
+}
+function addHistory(command,result){
+ const item=document.createElement("div");item.className="entry";
+ const strong=document.createElement("b");strong.textContent="> "+command;
+ const small=document.createElement("small");small.textContent=new Date().toLocaleTimeString()+" — "+result;
+ item.append(strong,small);$("history").prepend(item);
+}
+function updateInfo(){
+ $("deviceType").textContent=isAndroid?"Android":isApple?"iPhone/iPad":isWindows?"Windows":isMac?"macOS":isLinux?"Linux":"Unknown";
+ $("platform").textContent=navigator.platform||"Hidden";
+ $("screenSize").textContent=screen.width+" × "+screen.height;
+ $("network").textContent=navigator.onLine?(navigator.connection?.effectiveType||"Online"):"Offline";
+ $("memory").textContent=navigator.deviceMemory?navigator.deviceMemory+" GB*":"Unavailable";
+ if(navigator.getBattery){
+  navigator.getBattery().then(b=>{$("battery").textContent=Math.round(b.level*100)+"%"+(b.charging?" ⚡":"");b.addEventListener("levelchange",()=> $("battery").textContent=Math.round(b.level*100)+"%"+(b.charging?" ⚡":""));}).catch(()=>{});
+ }
+}
+function openWebsite(url){
+ const w=window.open(url,"_blank","noopener");
+ if(!w){location.href=url;return "Opening website";}
+ return "Website opened in a new tab";
+}
+function parseCommand(raw){
+ const t=raw.toLowerCase().trim();
+ let target=$("targetDevice").value;
+ if(target==="auto"){
+  if(/\b(on my phone|on android|on phone)\b/.test(t))target="phone";
+  else if(/\b(on my laptop|on laptop|on computer|on pc)\b/.test(t))target="laptop";
+  else target="current";
+ }
+ if(/\b(stop speaking|stop voice|silence)\b/.test(t)){speechSynthesis?.cancel();return "Speech stopped."}
+ if(/\b(what time|tell me the time|current time)\b/.test(t))return "The time is "+new Date().toLocaleTimeString()+".";
+ if(/\b(date today|today's date|what date)\b/.test(t))return "Today is "+new Date().toLocaleDateString()+".";
+ if(/\b(show|check).*(device info|device information|system info|system information)\b/.test(t)||t==="device information"){
+  updateInfo();return "This device is "+deviceName+". Platform: "+(navigator.platform||"not reported")+". Screen: "+screen.width+" by "+screen.height+".";
+ }
+ if(/\b(check|test).*(connection|internet|network)\b/.test(t)||t==="check connection")return navigator.onLine?"This device reports an internet connection.":"This device is offline.";
+ if(/\b(open|launch|go to).*(youtube|you tube)\b/.test(t))return openWebsite("https://www.youtube.com");
+ if(/\b(open|launch|go to).*(google|search)\b/.test(t))return openWebsite("https://www.google.com");
+ if(/\b(open|launch|go to).*(instagram)\b/.test(t))return openWebsite("https://www.instagram.com");
+ if(/\b(open|launch|go to).*(github)\b/.test(t))return openWebsite("https://github.com");
+ if(/\b(open|launch|go to).*(whatsapp)\b/.test(t))return openWebsite("https://web.whatsapp.com");
+ if(/\b(send|message).*(whatsapp|message)\b/.test(t))return "I can help prepare a message, but sending it requires a verified companion integration and your confirmation. No message was sent.";
+ if(/\b(shutdown|restart|delete files|format|purchase|post this)\b/.test(t))return "This action is not enabled in Version 1. Sensitive actions require a dedicated permission check and confirmation.";
+ if(target==="phone"||target==="laptop"||target==="both"){
+  return "I understood the target as "+target+", but its companion agent is not connected yet. This command has not been executed remotely.";
+ }
+ return "I understood your command, but this action is not available in the browser-only Version 1 yet. Try opening a supported website or checking device information.";
+}
+function executeCommand(command){
+ const cmd=(command||$("commandInput").value).trim();
+ if(!cmd){say("Please enter or speak a command.",false);return}
+ const result=parseCommand(cmd);
+ say(result);
+ addHistory(cmd,result);
+ $("commandInput").value="";
+}
+$("runBtn").addEventListener("click",()=>executeCommand());
+$("commandInput").addEventListener("keydown",e=>{if(e.key==="Enter")executeCommand()});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.addEventListener("click",()=>executeCommand(b.dataset.cmd)));
+$("speakToggle").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;$("speakToggle").textContent=voiceEnabled?"🔊 Voice ON":"🔇 Voice OFF";if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel()});
+$("stopBtn").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();say("Speech stopped.",false)});
+$("clearHistory").addEventListener("click",()=>{$("history").replaceChildren();addHistory("System","History cleared")});
+window.addEventListener("online",updateInfo);window.addEventListener("offline",updateInfo);
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>{listening=true;$("micBtn").classList.add("listening");$("micBtn").textContent="●"};
+ recognition.onend=()=>{listening=false;$("micBtn").classList.remove("listening");$("micBtn").textContent="🎙"};
+ recognition.onerror=e=>say("Voice input error: "+e.error+". Check microphone permission and browser support.",false);
+ recognition.onresult=e=>{const heard=e.results[0][0].transcript;$("commandInput").value=heard;executeCommand(heard)};
+ $("micBtn").addEventListener("click",()=>{if(listening){recognition.stop();return}try{recognition.start()}catch(e){say("Voice recognition is already starting.",false)}});
+}else{
+ $("micBtn").addEventListener("click",()=>say("Speech recognition is not supported in this browser. Try Chrome.",false));
+}
+updateInfo();
+$("systemStatus").textContent="● SYSTEM READY";
+</script>
+</body>
+</html>
