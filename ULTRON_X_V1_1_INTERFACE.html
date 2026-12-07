@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090e">
+<title>ULTRON X — Command Center</title>
+<style>
+:root{
+ --bg:#08090e;--surface:#10141d;--surface2:#151b26;--surface3:#0c1119;
+ --line:#293342;--line2:#3b2730;--red:#ff354f;--red-dark:#a8152d;
+ --text:#edf2f8;--muted:#8794a6;--green:#41d6a0;--amber:#ffbf5b;
+ --shadow:0 18px 45px #0008;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(ellipse at 50% -15%,#4c101e66 0,transparent 45%),
+ radial-gradient(circle at 90% 75%,#16283b33 0,transparent 35%),var(--bg);
+ color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+ background-image:linear-gradient(#8b9bb015 1px,transparent 1px),linear-gradient(90deg,#8b9bb015 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.topbar{height:72px;padding:0 clamp(15px,4vw,54px);display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #ffffff14;background:#090b11d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{width:42px;height:42px;border:1px solid var(--red);border-radius:13px;
+ display:grid;place-items:center;color:var(--red);font-weight:900;font-size:19px;transform:rotate(45deg);
+ box-shadow:0 0 22px #ff354f33,inset 0 0 15px #ff354f18}
+.brandmark span{transform:rotate(-45deg)}
+.brandname{font-size:16px;font-weight:900;letter-spacing:3px}.brandname em{font-style:normal;color:var(--red)}
+.brandtag{font-size:9px;color:var(--muted);letter-spacing:2.2px;margin-top:4px}
+.topright{display:flex;align-items:center;gap:12px}.live{font-size:10px;letter-spacing:1px;color:var(--green);padding:8px 11px;border:1px solid #41d6a044;border-radius:30px;background:#41d6a00b}
+.clock{font-variant-numeric:tabular-nums;color:#c1cad6;font-size:12px}
+main{width:min(1180px,94%);margin:0 auto;padding:25px 0 48px}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:6px 0 24px}
+.eyebrow{font-size:10px;color:var(--red);letter-spacing:3px;font-weight:800;margin-bottom:8px}
+h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:1.2px}.intro p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.version{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#b7c1cf;font-size:10px;letter-spacing:1px;background:#ffffff05}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px}
+.panel{background:linear-gradient(145deg,#151b26f2,#0d121af5);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.panel:after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,#ff354f55,transparent)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.paneltitle{font-size:11px;letter-spacing:1.7px;font-weight:800;color:#dce4ef}
+.paneltag{font-size:9px;color:var(--muted);letter-spacing:1px}
+.commandpanel{min-height:350px}
+.corearea{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.core{width:90px;height:90px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle,#34111b 0,#170d14 56%,#0d1018 72%);border:1px solid #ff526b88;
+ box-shadow:0 0 28px #ff354f22,inset 0 0 24px #ff354f22}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #ff526b88;border-radius:50%;inset:-7px;animation:rotate 16s linear infinite}
+.core:after{inset:7px;border-style:dashed;opacity:.55;animation-direction:reverse;animation-duration:11s}
+.core span{font-size:17px;font-weight:900;letter-spacing:1px;color:#ff6579;text-shadow:0 0 15px #ff354f}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.corecopy strong{display:block;font-size:14px;letter-spacing:1.5px}.corecopy p{font-size:11px;line-height:1.6;color:var(--muted);margin:7px 0 0}
+.commandform{display:flex;gap:8px}.commandform input{width:100%;min-width:0;background:#080d14;border:1px solid #344050;border-radius:11px;padding:14px;color:var(--text);outline:none;font-size:13px}
+.commandform input:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff354f17}
+.btn{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#161e29;font-size:11px;font-weight:800;letter-spacing:.5px;transition:.18s}
+.btn:hover{border-color:#ff526b99;transform:translateY(-1px)}.btn.primary{border:0;background:linear-gradient(135deg,#ff435c,#a9142c);box-shadow:0 7px 20px #d51d3c35}
+.btn.mic{font-size:17px;min-width:48px;padding:8px}.btn.mic.listening{background:#8f142b;box-shadow:0 0 18px #ff354f88}
+.commandtools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.target{display:flex;align-items:center;gap:8px}.target label{font-size:9px;color:var(--muted);letter-spacing:1.2px}
+select{background:#0a1018;border:1px solid var(--line);color:#dce4ef;border-radius:8px;padding:9px;font-size:11px;outline:none}
+.voicebtn{font-size:10px;padding:9px 11px}
+.response{margin-top:16px;min-height:65px;border:1px solid #344050;border-radius:11px;background:#080d14;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+.responseicon{color:var(--green);font-size:14px}.responsetext{font-size:12px;line-height:1.55;color:#d5deea}
+.smallnote{font-size:10px;line-height:1.5;color:var(--muted);margin:11px 0 0}
+.sidecol{display:grid;gap:16px;align-content:start}
+.devicegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.device{padding:13px;background:#0b1119;border:1px solid var(--line);border-radius:12px;min-width:0}
+.deviceicon{width:32px;height:32px;border-radius:9px;background:#ff354f12;display:grid;place-items:center;font-size:17px;margin-bottom:9px}
+.device strong{display:block;font-size:11px;letter-spacing:1px}.device small{display:block;color:var(--muted);font-size:9px;margin-top:5px;line-height:1.4}
+.state{display:inline-flex;align-items:center;gap:5px;color:var(--amber);font-size:9px;margin-top:9px}
+.state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.metric{background:#0b1119;border:1px solid #263242;border-radius:10px;padding:11px}
+.metric label{display:block;font-size:9px;color:var(--muted);letter-spacing:.8px;margin-bottom:7px}
+.metric strong{font-size:14px;font-variant-numeric:tabular-nums}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick{background:#0b1119;border:1px solid #293646;border-radius:10px;padding:11px 10px;text-align:left;font-size:10px;color:#dbe3ee;transition:.18s}
+.quick:hover{border-color:#ff526b88;background:#1b121a}.quick span{color:var(--red);margin-right:6px;font-size:13px}
+.historypanel{grid-column:1/-1}
+.history{max-height:220px;overflow:auto}
+.entry{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid #ffffff10;font-size:11px}
+.entry b{font-weight:600;color:#dfe6ef}.entry small{color:var(--muted);white-space:nowrap;font-size:9px}
+.historyempty{font-size:11px;color:var(--muted);padding:7px 0}
+.historyactions{display:flex;justify-content:flex-end;margin-top:10px}
+.footer{display:flex;justify-content:space-between;gap:10px;margin-top:20px;color:#657184;font-size:9px;letter-spacing:1px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.historypanel{grid-column:auto}.sidecol{grid-template-columns:1fr 1fr}.intro{grid-template-columns:1fr}.version{justify-self:start}}
+@media(max-width:540px){.topbar{height:62px;padding:0 14px}.clock{display:none}.brandname{font-size:14px}.brandtag{font-size:8px}.live{font-size:9px;padding:7px 8px}
+ main{width:92%;padding-top:20px}.sidecol{grid-template-columns:1fr}.corearea{gap:14px}.core{width:76px;height:76px}.core span{font-size:14px}
+ .commandform{display:grid;grid-template-columns:1fr 48px}.commandform input{grid-column:1/-1}.commandform .primary{grid-column:1/-1}
+ .commandtools{align-items:flex-start}.target{flex-wrap:wrap}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark"><span>X</span></div><div><div class="brandname">ULTRON <em>X</em></div><div class="brandtag">UNIFIED COMMAND SYSTEM</div></div></div>
+ <div class="topright"><div class="clock" id="clock">--:--:--</div><div class="live" id="systemStatus">● SYSTEM READY</div></div>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="eyebrow">PERSONAL DIGITAL ASSISTANT / V1.0</div><h1>Command Center</h1><p>One assistant. Two devices. Your command starts here.</p></div>
+  <div class="version">BUILD 01 &nbsp; / &nbsp; BROWSER MODE</div>
+ </section>
+ <section class="layout">
+  <div class="panel commandpanel">
+   <div class="panelhead"><div class="paneltitle">01 / COMMAND CONSOLE</div><div class="paneltag">VOICE + TEXT INPUT</div></div>
+   <div class="corearea"><div class="core"><span>ULTRON</span></div><div class="corecopy"><strong>Systems operational</strong><p>Awaiting instruction. Speak naturally or type a command below.</p></div></div>
+   <div class="commandform"><input id="commandInput" placeholder='Example: "Open YouTube on my laptop"' autocomplete="off"><button class="btn mic" id="micBtn" title="Voice command">🎙</button><button class="btn primary" id="runBtn">EXECUTE COMMAND&nbsp; ↗</button></div>
+   <div class="commandtools"><div class="target"><label for="targetDevice">TARGET</label><select id="targetDevice"><option value="auto">Automatic</option><option value="phone">Android phone</option><option value="laptop">Laptop</option><option value="both">Both devices</option></select></div><button class="btn voicebtn" id="speakToggle">◖ VOICE: ON</button></div>
+   <div class="response"><div class="responseicon">●</div><div class="responsetext" id="responseBox">ULTRON online. Command channel ready. Awaiting your instruction.</div></div>
+   <p class="smallnote">Microphone access is required for voice input. Browser mode can open supported websites and read available device information; remote device control needs companion agents.</p>
+  </div>
+  <aside class="sidecol">
+   <div class="panel">
+    <div class="panelhead"><div class="paneltitle">02 / DEVICE NETWORK</div><div class="paneltag">PAIRING</div></div>
+    <div class="devicegrid">
+     <div class="device"><div class="deviceicon">▣</div><strong>ANDROID</strong><small>Phone command agent</small><div class="state" id="phoneAgent">Not paired</div></div>
+     <div class="device"><div class="deviceicon">▰</div><strong>LAPTOP</strong><small>Python command agent</small><div class="state" id="laptopAgent">Not paired</div></div>
+    </div>
+    <p class="smallnote">Both devices can open this dashboard. Pairing and remote execution will be added in a later build.</p>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div class="paneltitle">03 / DEVICE TELEMETRY</div><div class="paneltag">THIS DEVICE</div></div>
+    <div class="metrics">
+     <div class="metric"><label>DEVICE</label><strong id="deviceType">Detecting</strong></div>
+     <div class="metric"><label>PLATFORM</label><strong id="platform">—</strong></div>
+     <div class="metric"><label>DISPLAY</label><strong id="screenSize">—</strong></div>
+     <div class="metric"><label>NETWORK</label><strong id="network">—</strong></div>
+     <div class="metric"><label>MEMORY EST.</label><strong id="memory">—</strong></div>
+     <div class="metric"><label>BATTERY</label><strong id="battery">N/A</strong></div>
+    </div>
+    <p class="smallnote">Values are provided by your browser and may be restricted by device settings.</p>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div class="paneltitle">04 / QUICK ACTIONS</div><div class="paneltag">SHORTCUTS</div></div>
+    <div class="quickgrid">
+     <button class="quick" data-cmd="Open YouTube"><span>▶</span>YouTube</button>
+     <button class="quick" data-cmd="Open Google"><span>⌕</span>Google</button>
+     <button class="quick" data-cmd="Open Instagram"><span>◎</span>Instagram</button>
+     <button class="quick" data-cmd="Open WhatsApp"><span>◉</span>WhatsApp Web</button>
+     <button class="quick" data-cmd="Show device information"><span>▣</span>Device info</button>
+     <button class="quick" data-cmd="Check connection"><span>⌁</span>Connection</button>
+     <button class="quick" data-cmd="What time is it"><span>◷</span>Time</button>
+     <button class="quick" data-cmd="Stop speaking"><span>■</span>Stop voice</button>
+    </div>
+   </div>
+  </aside>
+  <div class="panel historypanel">
+   <div class="panelhead"><div class="paneltitle">05 / COMMAND LOG</div><div class="paneltag">SESSION ACTIVITY</div></div>
+   <div class="history" id="history"><div class="historyempty">No commands executed in this session.</div></div>
+   <div class="historyactions"><button class="btn" id="clearHistory">CLEAR SESSION LOG</button></div>
+  </div>
+ </section>
+ <div class="footer"><span>ULTRON X / COMMAND INTERFACE</span><span>LOCAL DASHBOARD • V1.0</span></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let voiceEnabled=true,listening=false,recognition=null;
+const ua=navigator.userAgent;
+const isAndroid=/Android/i.test(ua),isApple=/iPhone|iPad|iPod/i.test(ua),isWindows=/Windows/i.test(ua),isMac=/Macintosh|Mac OS/i.test(ua),isLinux=/Linux/i.test(ua)&&!isAndroid;
+const deviceName=isAndroid?"Android phone":isApple?"Apple mobile device":isWindows?"Windows computer":isMac?"Mac":isLinux?"Linux computer":"Unknown device";
+function speak(text){if(!voiceEnabled||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=.72;u.volume=1;const v=speechSynthesis.getVoices();u.voice=v.find(x=>/en-IN|en-US|en-GB/i.test(x.lang))||null;speechSynthesis.speak(u)}
+function say(text,doSpeak=true){$("responseBox").textContent=text;if(doSpeak)speak(text)}
+function log(cmd,result){const empty=$("history").querySelector(".historyempty");if(empty)empty.remove();const e=document.createElement("div");e.className="entry";const b=document.createElement("b"),s=document.createElement("small");b.textContent="› "+cmd;s.textContent=new Date().toLocaleTimeString()+" · "+result;e.append(b,s);$("history").prepend(e)}
+function info(){ $("deviceType").textContent=isAndroid?"Android":isApple?"iOS":isWindows?"Windows":isMac?"macOS":isLinux?"Linux":"Unknown";$("platform").textContent=navigator.platform||"Hidden";$("screenSize").textContent=screen.width+" × "+screen.height;$("network").textContent=navigator.onLine?(navigator.connection?.effectiveType||"Online"):"Offline";$("memory").textContent=navigator.deviceMemory?navigator.deviceMemory+" GB*":"N/A";if(navigator.getBattery)navigator.getBattery().then(b=>{const update=()=>$("battery").textContent=Math.round(b.level*100)+"%"+(b.charging?" ⚡":"");update();b.addEventListener("levelchange",update);b.addEventListener("chargingchange",update)}).catch(()=>{})}
+function openSite(url){const w=window.open(url,"_blank","noopener");if(!w)location.href=url;return "Opening website. If a new tab was blocked, the page will open here."}
+function execute(command){const cmd=(command||$("commandInput").value).trim();if(!cmd){say("Enter or speak a command first.",false);return}const t=cmd.toLowerCase();let target=$("targetDevice").value;if(target==="auto"){target=/\b(on my phone|on android|on phone)\b/.test(t)?"phone":/\b(on my laptop|on laptop|on computer|on pc)\b/.test(t)?"laptop":"current"}let result;
+if(/\b(stop speaking|stop voice|silence)\b/.test(t)){if("speechSynthesis"in window)speechSynthesis.cancel();result="Voice output stopped."}
+else if(/\b(what time|tell me the time|current time)\b/.test(t))result="The time is "+new Date().toLocaleTimeString()+".";
+else if(/\b(date today|today's date|what date)\b/.test(t))result="Today is "+new Date().toLocaleDateString()+".";
+else if(/\b(show|check).*(device info|device information|system info|system information)\b/.test(t)||t==="device information"){info();result="This device is "+deviceName+". Screen resolution is "+screen.width+" by "+screen.height+"."}
+else if(/\b(check|test).*(connection|internet|network)\b/.test(t)||t==="check connection")result=navigator.onLine?"This device reports that it is online.":"This device is offline.";
+else if(/\b(open|launch|go to).*(youtube|you tube)\b/.test(t))result=openSite("https://www.youtube.com");
+else if(/\b(open|launch|go to).*(google|search)\b/.test(t))result=openSite("https://www.google.com");
+else if(/\b(open|launch|go to).*(instagram)\b/.test(t))result=openSite("https://www.instagram.com");
+else if(/\b(open|launch|go to).*(whatsapp)\b/.test(t))result=openSite("https://web.whatsapp.com");
+else if(/\b(open|launch|go to).*(github)\b/.test(t))result=openSite("https://github.com");
+else if(/\b(send|message).*(whatsapp|message)\b/.test(t))result="Message sending is not connected. No message was sent; a future companion integration will require your confirmation.";
+else if(/\b(shutdown|restart|delete files|format|purchase|post this)\b/.test(t))result="This action is disabled. Sensitive actions require explicit permission and confirmation.";
+else if(["phone","laptop","both"].includes(target))result="Target selected: "+target+". Its companion agent is not paired, so no remote action was executed.";
+else result="Command recognised, but this action is not available in browser-only mode yet. Try a supported website or device-information command.";
+say(result);log(cmd,result);$("commandInput").value=""}
+$("runBtn").onclick=()=>execute();$("commandInput").addEventListener("keydown",e=>{if(e.key==="Enter")execute()});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>execute(b.dataset.cmd));
+$("speakToggle").onclick=()=>{voiceEnabled=!voiceEnabled;$("speakToggle").textContent=voiceEnabled?"◖ VOICE: ON":"◖ VOICE: OFF";if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel()};
+$("clearHistory").onclick=()=>{$("history").innerHTML='<div class="historyempty">No commands executed in this session.</div>'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;$("micBtn").classList.add("listening");$("micBtn").textContent="●"};recognition.onend=()=>{listening=false;$("micBtn").classList.remove("listening");$("micBtn").textContent="🎙"};recognition.onerror=e=>say("Voice input error: "+e.error+". Check microphone permission or browser support.",false);recognition.onresult=e=>{const heard=e.results[0][0].transcript;$("commandInput").value=heard;execute(heard)};$("micBtn").onclick=()=>{if(listening)recognition.stop();else try{recognition.start()}catch(e){say("Microphone is already starting.",false)}}}
+else $("micBtn").onclick=()=>say("Speech recognition is not supported in this browser. Try Chrome.",false);
+function tick(){$("clock").textContent=new Date().toLocaleTimeString()}tick();setInterval(tick,1000);info();window.addEventListener("online",info);window.addEventListener("offline",info);
+</script>
+</body>
+</html>
