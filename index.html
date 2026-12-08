@@ -166,7 +166,107 @@ function say(text,doSpeak=true){$("responseBox").textContent=text;if(doSpeak)spe
 function log(cmd,result){const empty=$("history").querySelector(".historyempty");if(empty)empty.remove();const e=document.createElement("div");e.className="entry";const b=document.createElement("b"),s=document.createElement("small");b.textContent="› "+cmd;s.textContent=new Date().toLocaleTimeString()+" · "+result;e.append(b,s);$("history").prepend(e)}
 function info(){ $("deviceType").textContent=isAndroid?"Android":isApple?"iOS":isWindows?"Windows":isMac?"macOS":isLinux?"Linux":"Unknown";$("platform").textContent=navigator.platform||"Hidden";$("screenSize").textContent=screen.width+" × "+screen.height;$("network").textContent=navigator.onLine?(navigator.connection?.effectiveType||"Online"):"Offline";$("memory").textContent=navigator.deviceMemory?navigator.deviceMemory+" GB*":"N/A";if(navigator.getBattery)navigator.getBattery().then(b=>{const update=()=>$("battery").textContent=Math.round(b.level*100)+"%"+(b.charging?" ⚡":"");update();b.addEventListener("levelchange",update);b.addEventListener("chargingchange",update)}).catch(()=>{})}
 function openSite(url){const w=window.open(url,"_blank","noopener");if(!w)location.href=url;return "Opening website. If a new tab was blocked, the page will open here."}
-function execute(command){const cmd=(command||$("commandInput").value).trim();if(!cmd){say("Enter or speak a command first.",false);return}const t=cmd.toLowerCase();let target=$("targetDevice").value;if(target==="auto"){target=/\b(on my phone|on android|on phone)\b/.test(t)?"phone":/\b(on my laptop|on laptop|on computer|on pc)\b/.test(t)?"laptop":"current"}let result;
+
+// ======================================
+// ULTRON X V1.3 - ADVANCED LOCAL BRAIN
+// No API | No API Key | Offline Logic
+// ======================================
+
+const ultronMemory = [];
+
+function localBrain(message) {
+    const q = message.toLowerCase().trim();
+    const lastUser = [...ultronMemory]
+        .reverse()
+        .find(item => item.role === "user");
+
+    let answer = "";
+
+    // Greetings
+    if (/^(hi|hello|hey|good morning|good evening)\b/.test(q)) {
+        answer = "Hello! ULTRON systems are online. What would you like me to do?";
+    }
+
+    // Identity
+    else if (/who are you|your name|introduce yourself/.test(q)) {
+        answer = "I am ULTRON X, your personal digital assistant, powered by my local JavaScript brain.";
+    }
+
+    // Creator
+    else if (/who created you|who made you/.test(q)) {
+        answer = "I was developed as the ULTRON X project by my development team.";
+    }
+
+    // Capabilities
+    else if (/what can you do|your features|your abilities/.test(q)) {
+        answer = "I can understand supported commands, answer questions from my built-in knowledge, remember recent conversation context, search Google and open Spotify searches.";
+    }
+
+    // Simple mathematics
+    else if (/(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)/.test(q)) {
+        const match = q.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)/);
+        const a = Number(match[1]);
+        const b = Number(match[3]);
+        const op = match[2];
+
+        if (op === "+") answer = "The answer is " + (a + b);
+        if (op === "-") answer = "The answer is " + (a - b);
+        if (op === "* " || op === "x") answer = "The answer is " + (a * b);
+        if (op === "*") answer = "The answer is " + (a * b);
+        if (op === "/") answer = b === 0 ? "Division by zero is undefined." : "The answer is " + (a / b);
+    }
+
+    // Built-in knowledge
+    else if (/capital of india/.test(q)) {
+        answer = "The capital of India is New Delhi.";
+    }
+    else if (/largest planet/.test(q)) {
+        answer = "Jupiter is the largest planet in our Solar System.";
+    }
+    else if (/red planet/.test(q)) {
+        answer = "Mars is known as the Red Planet because of iron-rich dust on its surface.";
+    }
+    else if (/photosynthesis/.test(q)) {
+        answer = "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food.";
+    }
+    else if (/what is artificial intelligence|what is ai/.test(q)) {
+        answer = "Artificial Intelligence is technology that allows computers to perform tasks that usually require human-like intelligence.";
+    }
+    else if (/what is internet/.test(q)) {
+        answer = "The internet is a worldwide network that connects computers and devices to share information.";
+    }
+
+    // Conversation context
+    else if (/^(repeat|say that again)$/.test(q)) {
+        const previous = [...ultronMemory]
+            .reverse()
+            .find(item => item.role === "assistant");
+        answer = previous ? previous.text : "There is no previous answer to repeat.";
+    }
+    else if (/^(why|explain more|tell me more)\b/.test(q)) {
+        answer = lastUser
+            ? "You're asking about: " + lastUser.text + ". Please tell me which part you want explained further."
+            : "Please tell me what topic you want me to explain.";
+    }
+
+    // Unknown question
+    else {
+        answer = "I don't have enough built-in knowledge to answer that accurately yet. You can ask me to search Google for more information.";
+    }
+
+    // Store recent conversation
+    ultronMemory.push({ role: "user", text: message });
+    ultronMemory.push({ role: "assistant", text: answer });
+
+    // Keep only the latest 20 entries
+    if (ultronMemory.length > 20) {
+        ultronMemory.splice(0, ultronMemory.length - 20);
+    }
+
+    return answer;
+}
+ 
+ function execute(command){const cmd=(command||$("commandInput").value).trim();if(!cmd){say("Enter or speak a command first.",false);return}const t=cmd.toLowerCase();let target=$("targetDevice").value;if(target==="auto"){target=/\b(on my phone|on android|on phone)\b/.test(t)?"phone":/\b(on my laptop|on laptop|on computer|on pc)\b/.test(t)?"laptop":"current"}let result;
 if(/\b(stop speaking|stop voice|silence)\b/.test(t)){if("speechSynthesis"in window)speechSynthesis.cancel();result="Voice output stopped."}
 else if(/\b(what time|tell me the time|current time)\b/.test(t))result="The time is "+new Date().toLocaleTimeString()+".";
 else if(/\b(date today|today's date|what date)\b/.test(t))result="Today is "+new Date().toLocaleDateString()+".";
@@ -190,7 +290,7 @@ else if(/\b(open|launch|go to).*(github)\b/.test(t))result=openSite("https://git
 else if(/\b(send|message).*(whatsapp|message)\b/.test(t))result="Message sending is not connected. No message was sent; a future companion integration will require your confirmation.";
 else if(/\b(shutdown|restart|delete files|format|purchase|post this)\b/.test(t))result="This action is disabled. Sensitive actions require explicit permission and confirmation.";
 else if(["phone","laptop","both"].includes(target))result="Target selected: "+target+". Its companion agent is not paired, so no remote action was executed.";
-else result="Command recognised, but this action is not available in browser-only mode yet. Try a supported website or device-information command.";
+else result=localBrain(cmd);
 say(result);log(cmd,result);$("commandInput").value=""}
 $("runBtn").onclick=()=>execute();$("commandInput").addEventListener("keydown",e=>{if(e.key==="Enter")execute()});
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>execute(b.dataset.cmd));
